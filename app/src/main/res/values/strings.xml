@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">FocusTimer</string>
+
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+
+    <string name="timer_channel_name">Focus Timer</string>
+    <string name="timer_notification_content">Czas sesji: %1$s</string>
+    <string name="timer_action_stop">Zatrzymaj</string>
+
+    <string name="permission_notifications_title">Wymagane powiadomienia</string>
+    <string name="permission_notifications_message">Aby timer mógł działać w tle i pokazywać postęp na pasku, włącz powiadomienia w ustawieniach aplikacji.</string>
+    <string name="permission_dnd_title">Wymagany dostęp do Nie przeszkadzać</string>
+    <string name="permission_dnd_message">Aby timer automatycznie wyciszał telefon na czas skupienia, włącz dostęp do trybu Nie przeszkadzać dla FocusTimer.</string>
+    <string name="action_open_settings">Otwórz ustawienia</string>
+    <string name="action_cancel">Anuluj</string>
+</resources>
