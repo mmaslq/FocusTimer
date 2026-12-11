@@ -14,4 +14,13 @@
     <string name="permission_dnd_message">Aby timer automatycznie wyciszał telefon na czas skupienia, włącz dostęp do trybu Nie przeszkadzać dla FocusTimer.</string>
     <string name="action_open_settings">Otwórz ustawienia</string>
     <string name="action_cancel">Anuluj</string>
+
+    <string name="session_cover_desc">Grafika sesji skupienia</string>
+    <string name="action_pick_cover">Wybierz grafikę sesji</string>
+    <string name="notif_summary_title">Sesja skupienia zakończona</string>
+    <string name="notif_summary_text">Zarejestrowany czas: %1$s</string>
+    <string name="action_open_report">Otwórz raport</string>
+
+
+    <string name="report_content_template">RAPORT SESJI FOCUS TIMER\nData zakończenia: %1$s\nCzas trwania sesji: %2$s</string>
 </resources>

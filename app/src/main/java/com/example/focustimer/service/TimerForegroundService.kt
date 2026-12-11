@@ -109,6 +109,7 @@ class TimerForegroundService : Service() {
         unregisterReceiver(dndModeReceiver)
         notificationHelper.setDoNotDisturb(false)
         handler.removeCallbacks(timerRunnable)
+        notificationHelper.showSessionSummaryNotification(secondsElapsed)
         TimerRepository.reset()
         super.onDestroy()
     }
