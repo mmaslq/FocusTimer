@@ -6,6 +6,7 @@ import android.app.Service
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -13,9 +14,17 @@ import android.os.Looper
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.example.focustimer.MainActivity
+import com.example.focustimer.data.SessionReportManager
 import com.example.focustimer.data.TimerRepository
 
 class TimerForegroundService : Service() {
+
+
+    private enum class RequestCode(val id: Int) {
+        STOP_TIMER(0),
+        OPEN_APP(1),
+        OPEN_REPORT(2)
+    }
 
     companion object {
         private const val ACTION_STOP = "com.example.focustimer.ACTION_STOP"
@@ -24,6 +33,7 @@ class TimerForegroundService : Service() {
     private var secondsElapsed = 0
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var notificationHelper: TimerNotificationHelper
+    private lateinit var reportManager: SessionReportManager
     private val dndModeReceiver = TimerBroadcastReceiver()
 
     private val timerRunnable = object : Runnable {
@@ -37,6 +47,7 @@ class TimerForegroundService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        reportManager = SessionReportManager(this)
         notificationHelper = TimerNotificationHelper(
             this,
             createContentPendingIntent(),
@@ -57,7 +68,7 @@ class TimerForegroundService : Service() {
         }
         return PendingIntent.getActivity(
             this,
-            1,
+            RequestCode.OPEN_APP.id,
             openAppIntent,
             PendingIntent.FLAG_IMMUTABLE
         )
@@ -69,9 +80,22 @@ class TimerForegroundService : Service() {
         }
         return PendingIntent.getService(
             this,
-            0,
+            RequestCode.STOP_TIMER.id,
             stopIntent,
             PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun createOpenReportPendingIntent(reportUri: Uri): PendingIntent {
+        val viewReportIntent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(reportUri, "text/plain")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return PendingIntent.getActivity(
+            this,
+            RequestCode.OPEN_REPORT.id,
+            viewReportIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
     }
 
@@ -109,7 +133,12 @@ class TimerForegroundService : Service() {
         unregisterReceiver(dndModeReceiver)
         notificationHelper.setDoNotDisturb(false)
         handler.removeCallbacks(timerRunnable)
-        notificationHelper.showSessionSummaryNotification(secondsElapsed)
+
+        val reportUri = reportManager.createReportUri(secondsElapsed)
+        notificationHelper.showSessionSummaryNotification(
+            secondsElapsed,
+            createOpenReportPendingIntent(reportUri)
+        )
         TimerRepository.reset()
         super.onDestroy()
     }
