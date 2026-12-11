@@ -22,5 +22,40 @@
     <string name="action_open_report">Otwórz raport</string>
 
 
-    <string name="report_content_template">RAPORT SESJI FOCUS TIMER\nData zakończenia: %1$s\nCzas trwania sesji: %2$s</string>
+    <string name="report_content_template"><![CDATA[
+    <!DOCTYPE html>
+    <html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                font-family: sans-serif;
+                text-align: center;
+                padding: 48px 16px;
+                color: #212121;
+            }
+            h1 {
+                font-size: 18px;
+                font-weight: 600;
+                margin-bottom: 16px;
+            }
+            .time {
+                font-size: 42px;
+                font-weight: bold;
+                margin: 12px 0;
+            }
+            .date {
+                font-size: 14px;
+                color: #757575;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>RAPORT SESJI FOCUS TIMER</h1>
+        <div class="time">%2$s</div>
+        <div class="date">Data zakończenia: %1$s</div>
+    </body>
+    </html>
+    ]]></string>
 </resources>

@@ -14,13 +14,16 @@ class SessionReportManager(private val context: Context) {
 
     companion object {
         private const val REPORTS_DIR = "reports"
-        private const val REPORT_FILE_NAME = "focus_session_report.txt"
+        private const val REPORT_FILE_NAME = "focus_session_report.html"
         private const val DATE_PATTERN = "yyyy-MM-dd HH:mm:ss"
     }
 
+    private val reportsDir = File(context.cacheDir, REPORTS_DIR)
+    private val reportFile = File(reportsDir, REPORT_FILE_NAME)
+
     fun createReportUri(secondsElapsed: Int): Uri {
-        val reportsDir = File(context.cacheDir, REPORTS_DIR).apply { mkdirs() }
-        val reportFile = File(reportsDir, REPORT_FILE_NAME)
+        reportsDir.mkdirs()
+
         val timestamp = SimpleDateFormat(DATE_PATTERN, Locale.getDefault()).format(Date())
         val formattedDuration = secondsElapsed.formatAsTimer()
 
