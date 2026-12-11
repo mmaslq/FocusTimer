@@ -1,8 +1,8 @@
 package com.example.focustimer.ui
 
-import android.app.Application
+
 import android.net.Uri
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.focustimer.data.TimerRepository
 import com.example.focustimer.util.formatAsTimer
@@ -18,7 +18,7 @@ data class FocusTimerUiState(
     val coverUri: Uri? = null
 )
 
-class FocusTimerViewModel(app: Application): AndroidViewModel(app) {
+class FocusTimerViewModel: ViewModel() {
 
     private val _coverUri = MutableStateFlow<Uri?>(null)
     val uiState = combine(
